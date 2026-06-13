@@ -1,4 +1,5 @@
 import { useState, useMemo } from 'react'
+import { Analytics } from '@vercel/analytics/react'
 import { questions } from './data/questions'
 import { useProgress } from './hooks/useProgress'
 import { Home } from './components/Home'
@@ -63,37 +64,46 @@ export default function App() {
 
   if (screen === 'quiz' && queue.length > 0) {
     return (
-      <QuizScreen
-        key={queue[qIndex].id}
-        question={queue[qIndex]}
-        questionNumber={qIndex + 1}
-        total={queue.length}
-        onAnswer={handleAnswer}
-        onNext={handleNext}
-        onQuit={() => setScreen('home')}
-      />
+      <>
+        <QuizScreen
+          key={queue[qIndex].id}
+          question={queue[qIndex]}
+          questionNumber={qIndex + 1}
+          total={queue.length}
+          onAnswer={handleAnswer}
+          onNext={handleNext}
+          onQuit={() => setScreen('home')}
+        />
+        <Analytics />
+      </>
     )
   }
 
   if (screen === 'finish') {
     return (
-      <FinishScreen
-        total={queue.length}
-        correct={sessionCorrect}
-        onHome={() => setScreen('home')}
-        onRetry={() => startQuiz('all')}
-      />
+      <>
+        <FinishScreen
+          total={queue.length}
+          correct={sessionCorrect}
+          onHome={() => setScreen('home')}
+          onRetry={() => startQuiz('all')}
+        />
+        <Analytics />
+      </>
     )
   }
 
   return (
-    <Home
-      solvedCount={solvedCount}
-      totalQuestions={questions.length}
-      correctRate={correctRate}
-      weakCount={weakCount}
-      onStart={startQuiz}
-      onReset={reset}
-    />
+    <>
+      <Home
+        solvedCount={solvedCount}
+        totalQuestions={questions.length}
+        correctRate={correctRate}
+        weakCount={weakCount}
+        onStart={startQuiz}
+        onReset={reset}
+      />
+      <Analytics />
+    </>
   )
 }
